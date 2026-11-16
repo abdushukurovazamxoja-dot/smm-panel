@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+# Test va qamrov natijalari
+.pytest_cache/
+.coverage
+htmlcov/
+# Ma'lumotlar bazasi va maxfiy sozlamalar
+*.db
+.env
+# IDE
+.vscode/
+.idea/
