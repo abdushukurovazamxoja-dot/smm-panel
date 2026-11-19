@@ -5,7 +5,9 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     login TEXT UNIQUE NOT NULL,
-    parol_hash TEXT NOT NULL
+    parol_hash TEXT NOT NULL,
+    xato_urinishlar INTEGER NOT NULL DEFAULT 0,
+    bloklangan_gacha REAL
 );
 CREATE TABLE IF NOT EXISTS clients(
     id INTEGER PRIMARY KEY AUTOINCREMENT,

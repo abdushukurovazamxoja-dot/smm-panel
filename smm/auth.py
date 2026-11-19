@@ -1,5 +1,10 @@
 """Autentifikatsiya: ro'yxatdan o'tish va tizimga kirish."""
+import time
+
 import bcrypt
+
+MAX_URINISH = 5            # ketma-ket noto'g'ri urinishlar soni
+BLOK_SONIYA = 15 * 60      # bloklash muddati: 15 daqiqa
 
 
 class AuthXato(Exception):
@@ -14,8 +19,24 @@ def royxatdan_otish(db, login, parol):
     db.commit()
 
 
-def kirish(db, login, parol):
+def kirish(db, login, parol, hozir=None):
+    hozir = time.time() if hozir is None else hozir
     u = db.execute("SELECT * FROM users WHERE login=?", (login,)).fetchone()
     if u is None:
         return False
-    return bcrypt.checkpw(parol.encode(), u["parol_hash"].encode())
+    if u["bloklangan_gacha"] and hozir < u["bloklangan_gacha"]:
+        return False
+    if bcrypt.checkpw(parol.encode(), u["parol_hash"].encode()):
+        db.execute("UPDATE users SET xato_urinishlar=0, bloklangan_gacha=NULL "
+                   "WHERE id=?", (u["id"],))
+        db.commit()
+        return True
+    urinish = u["xato_urinishlar"] + 1
+    if urinish >= MAX_URINISH:
+        db.execute("UPDATE users SET xato_urinishlar=0, bloklangan_gacha=? "
+                   "WHERE id=?", (hozir + BLOK_SONIYA, u["id"]))
+    else:
+        db.execute("UPDATE users SET xato_urinishlar=? WHERE id=?",
+                   (urinish, u["id"]))
+    db.commit()
+    return False
