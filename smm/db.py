@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS users(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     login TEXT UNIQUE NOT NULL,
     parol_hash TEXT NOT NULL,
+    rol TEXT NOT NULL DEFAULT 'menejer',
     xato_urinishlar INTEGER NOT NULL DEFAULT 0,
     bloklangan_gacha REAL
 );
@@ -22,6 +23,12 @@ CREATE TABLE IF NOT EXISTS posts(
     matn TEXT NOT NULL,
     vaqt TEXT NOT NULL,
     holat TEXT NOT NULL DEFAULT 'rejalashtirilgan'
+);
+CREATE TABLE IF NOT EXISTS audit_log(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    vaqt TEXT NOT NULL,
+    user_login TEXT,
+    amal TEXT NOT NULL
 );
 """
 
