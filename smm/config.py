@@ -8,3 +8,7 @@ PLATFORM_LIMITLARI = {
     "x": 280,
 }
 MAX_HESHTEG = 30
+
+# Engagement rate (ER) baholash chegaralari, %
+ER_PAST = 1.0
+ER_YUQORI = 3.5
