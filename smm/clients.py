@@ -9,5 +9,6 @@ def mijoz_qosh(db, nomi, telefon, byudjet=0):
 
 
 def mijoz_qidir(db, soz):
-    sql = f"SELECT id, nomi, telefon, byudjet FROM clients WHERE nomi LIKE '%{soz}%'"
-    return [dict(r) for r in db.execute(sql).fetchall()]
+    # Parametrli so'rov: foydalanuvchi kiritgan qiymat SQL buyrug'i emas, matn sifatida uzatiladi
+    sql = "SELECT id, nomi, telefon, byudjet FROM clients WHERE nomi LIKE ?"
+    return [dict(r) for r in db.execute(sql, (f"%{soz}%",)).fetchall()]
