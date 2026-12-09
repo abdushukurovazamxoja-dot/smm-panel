@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/), versiyalar: [SemVer](https://semver.org/).
 
+## [1.0.1] - 2026-12-10
+### Tuzatildi
+- Instagram uchun aynan 2200 belgili post rad etilardi (TC-05, #1).
+- Faqat bo'sh joylardan iborat matnli post qabul qilinardi (TC-08, #1).
+
 ## [1.0.0] - 2026-12-07
 ### Qo'shildi
 - Ro'yxatdan o'tish, parollarni bcrypt bilan xeshlash.
