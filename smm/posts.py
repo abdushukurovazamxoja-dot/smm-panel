@@ -8,7 +8,7 @@ def post_tekshir(platforma, matn):
     """Post matnini tekshiradi. To'g'ri bo'lsa "OK", aks holda xato matni."""
     if platforma not in PLATFORM_LIMITLARI:
         return "Noma'lum platforma"
-    if len(matn) == 0:
+    if len(matn.strip()) == 0:
         return "Post matni bo'sh bo'lmasligi kerak"
     limit = PLATFORM_LIMITLARI[platforma]
     if len(matn) > limit:
